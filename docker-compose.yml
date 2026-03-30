@@ -1,0 +1,23 @@
+services:
+  cosyvoice-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cosyvoice-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      COSYVOICE_API_DATA_DIR: /data
+      COSYVOICE_API_TOKEN: ${COSYVOICE_API_TOKEN:-}
+      COSYVOICE_DEVICE_NAME: ${COSYVOICE_DEVICE_NAME:-GPU}
+      COSYVOICE_MODEL_ID: ${COSYVOICE_MODEL_ID:-FunAudioLLM/Fun-CosyVoice3-0.5B-2512}
+      COSYVOICE_MODEL_DIR: /models/Fun-CosyVoice3-0.5B
+      HF_HOME: /hf_cache
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - ./data:/data
+      - ./hf_cache:/hf_cache
+      - ./models:/models
+    gpus: all
+    restart: unless-stopped
+
